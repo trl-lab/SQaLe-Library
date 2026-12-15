@@ -16,6 +16,7 @@ With v0.2.0, the defaults of `load_questions()`, `deserialize_sqale()` and `sqal
 - `load_questions()` reads `trl-lab/SQaLe-2-text-to-SQL-Queries` and `deserialize_sqale()` and `sqale-extract --input` read `trl-lab/SQaLe-2-text-to-SQL-Schemas` by default. `sqale.QUERIES_REPO` and `sqale.SCHEMAS_REPO` hold the new IDs.
 - `sqale-extract --help` no longer splits the default repo ID across lines at a hyphen.
 - The README and the package's project links point to the new repositories.
+- The README's citation matches the one on the dataset cards.
 
 The datasets keep the columns, splits and row counts that v0.2.0 reads, so no other code changes are needed.
 

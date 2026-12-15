@@ -172,10 +172,9 @@ python sqale_agent.py --model trl-lab/qwen3.5-2b-grpo-sqale --db ./dbs/schema_01
 ## Citation
 
 ```bibtex
-@misc{wolff2026sqale,
-  title  = {{SQaLe}: A Large Realistic Dataset to Empower Small Specialised Text-to-{SQL} Models},
-  author = {Wolff, Cornelius and Gomm, Daniel and Hulsebos, Madelon},
-  year   = {2026}
+@article{wolfftowards,
+  title={Towards Specialized Text-to-SQL Models with SQaLe},
+  author={Wolff, Cornelius and Gomm, Daniel and Hulsebos, Madelon}
 }
 ```
 

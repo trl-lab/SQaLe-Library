@@ -8,8 +8,8 @@ SQaLe pairs 1,408,056 natural-language questions with 176,761 distinct SQL queri
 
 | Dataset | Contents | Rows |
 |---|---|:-:|
-| [`trl-lab/sqale2_queries`](https://huggingface.co/datasets/trl-lab/sqale2_queries) | questions in eight phrasings, gold SQL, difficulty, the gold query's result | 177,377 |
-| [`trl-lab/sqale2_schemas`](https://huggingface.co/datasets/trl-lab/sqale2_schemas) | the DDL and generated table rows of each database | 9,259 |
+| [`trl-lab/SQaLe-2-text-to-SQL-Queries`](https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Queries) | questions in eight phrasings, gold SQL, difficulty, the gold query's result | 177,377 |
+| [`trl-lab/SQaLe-2-text-to-SQL-Schemas`](https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Schemas) | the DDL and generated table rows of each database | 9,259 |
 
 Both are split by schema into `train` (8,836 databases, 169,277 questions) and `test` (423 databases, 8,100 questions), so no test database appears in training.
 
@@ -44,7 +44,7 @@ print(q["execution_result"][:5])  # the stored result of the gold query
 
 ## CLI
 
-`sqale-extract` writes databases from `trl-lab/sqale2_schemas` as `.db` files:
+`sqale-extract` writes databases from `trl-lab/SQaLe-2-text-to-SQL-Schemas` as `.db` files:
 
 ```bash
 # every test database
@@ -65,11 +65,11 @@ sqale-extract --split test --output ./dbs --schema-id schema_012721 --schema-id 
 from sqale import load_questions
 
 questions = load_questions(
-    file_path="trl-lab/sqale2_queries",  # HuggingFace repo ID or local path
-    split="test",                        # "train" or "test"
-    difficulty=["moderate", "hard"],     # optional filter
-    limit=None,                          # optional
-    drop_placeholders=True,              # replace "..." phrasings with None
+    file_path="trl-lab/SQaLe-2-text-to-SQL-Queries",  # HuggingFace repo ID or local path
+    split="test",                                     # "train" or "test"
+    difficulty=["moderate", "hard"],                  # optional filter
+    limit=None,                                       # optional
+    drop_placeholders=True,                           # replace "..." phrasings with None
 )
 ```
 
@@ -98,11 +98,11 @@ pairs = [(text, q["sql"]) for q in questions for text in q["questions"].values()
 from sqale import deserialize_sqale
 
 results = deserialize_sqale(
-    file_path="trl-lab/sqale2_schemas",  # HuggingFace repo ID or local path
+    file_path="trl-lab/SQaLe-2-text-to-SQL-Schemas",  # HuggingFace repo ID or local path
     output_dir="./dbs",
     split="test",
-    schema_ids=None,                     # optional: only these databases
-    limit=None,                          # optional
+    schema_ids=None,                                  # optional: only these databases
+    limit=None,                                       # optional
 )
 
 for r in results:
@@ -123,13 +123,13 @@ The databases are plain SQLite files without a write-ahead log, so they can be o
 
 ### `build_database`
 
-Builds one database from a row of `trl-lab/sqale2_schemas`, in memory or as a file:
+Builds one database from a row of `trl-lab/SQaLe-2-text-to-SQL-Schemas`, in memory or as a file:
 
 ```python
 from datasets import load_dataset
 from sqale import build_database
 
-schemas = load_dataset("trl-lab/sqale2_schemas", split="test")
+schemas = load_dataset("trl-lab/SQaLe-2-text-to-SQL-Schemas", split="test")
 conn = build_database(schemas[0])                      # in memory
 build_database(schemas[0], "schema_001147.db").close()  # as a file
 ```
@@ -143,11 +143,11 @@ build_database(schemas[0], "schema_001147.db").close()  # as a file
 Every function also reads local copies, which is faster than streaming when you load a split more than once:
 
 ```bash
-hf download trl-lab/sqale2_schemas --repo-type dataset --include "data/test-*" --local-dir ./sqale2_schemas
+hf download trl-lab/SQaLe-2-text-to-SQL-Schemas --repo-type dataset --include "data/test-*" --local-dir ./SQaLe-2-text-to-SQL-Schemas
 ```
 
 ```python
-results = deserialize_sqale(file_path="./sqale2_schemas", split="test", output_dir="./dbs")
+results = deserialize_sqale(file_path="./SQaLe-2-text-to-SQL-Schemas", split="test", output_dir="./dbs")
 questions = load_questions(file_path="./data/test-00000-of-00001.parquet")  # a single file ignores split
 ```
 

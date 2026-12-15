@@ -134,7 +134,7 @@ def test_hub_repo_reads_only_the_split(monkeypatch, schemas_repo, output_dir):
         return str(schemas_repo / filename)
 
     monkeypatch.setattr(huggingface_hub, "hf_hub_download", fake_download)
-    results = deserialize_sqale(file_path="someone/sqale2_schemas", output_dir=str(output_dir), split="test")
+    results = deserialize_sqale(file_path="someone/SQaLe-2-text-to-SQL-Schemas", output_dir=str(output_dir), split="test")
 
     assert [r["schema_id"] for r in results] == ["schema_101"]
     assert downloaded == ["data/test-00000-of-00001.parquet"]

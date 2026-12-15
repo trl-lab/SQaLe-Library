@@ -7,6 +7,8 @@ Run with:  pytest tests/test_cli.py -v
 import subprocess
 import sys
 
+import pytest
+
 
 def run_cli(*args: str) -> subprocess.CompletedProcess:
     """Run sqale-extract via the installed console script."""
@@ -26,12 +28,15 @@ def run_cli_module(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-def test_cli_help():
+@pytest.mark.parametrize("columns", ["80", "100", "120"])
+def test_cli_help(monkeypatch, columns):
+    # argparse wraps to the terminal width; the default repo ID must not be split at a hyphen
+    monkeypatch.setenv("COLUMNS", columns)
     result = run_cli("--help")
     assert result.returncode == 0
     for flag in ("--input", "--split", "--output", "--limit", "--schema-id"):
         assert flag in result.stdout
-    assert "trl-lab/sqale2_schemas" in result.stdout
+    assert "trl-lab/SQaLe-2-text-to-SQL-Schemas" in result.stdout
 
 
 def test_cli_basic(schemas_repo, output_dir):

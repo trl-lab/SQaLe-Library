@@ -3,10 +3,11 @@ Load the SQaLe text-to-SQL dataset and turn its databases into SQLite files.
 
 SQaLe is published as two Hugging Face datasets that join on ``schema_id``:
 
-* ``trl-lab/sqale2_schemas`` – one row per database: the DDL (``full_schema``)
-  and the generated rows of its tables (``schema_content``).
-* ``trl-lab/sqale2_queries`` – one row per question: the gold SQL, the
-  difficulty, eight phrasings of the question and the gold query's result.
+* ``trl-lab/SQaLe-2-text-to-SQL-Schemas`` – one row per database: the DDL
+  (``full_schema``) and the generated rows of its tables (``schema_content``).
+* ``trl-lab/SQaLe-2-text-to-SQL-Queries`` – one row per question: the gold
+  SQL, the difficulty, eight phrasings of the question and the gold query's
+  result.
 
 Both have a schema-disjoint ``train`` / ``test`` split.  Files in the older
 single-table layout (``schema id``, ``Full schema``, ``Schema content``, ...)
@@ -19,14 +20,15 @@ import argparse
 import json
 import re
 import sqlite3
+import textwrap
 from pathlib import Path
 from typing import Iterable, Iterator, Optional, Union
 
 from tqdm import tqdm
 
 
-SCHEMAS_REPO = "trl-lab/sqale2_schemas"
-QUERIES_REPO = "trl-lab/sqale2_queries"
+SCHEMAS_REPO = "trl-lab/SQaLe-2-text-to-SQL-Schemas"
+QUERIES_REPO = "trl-lab/SQaLe-2-text-to-SQL-Queries"
 
 STYLES = (
     "verbose",
@@ -78,8 +80,9 @@ def deserialize_sqale(
     Parameters
     ----------
     file_path:
-        HuggingFace dataset repo ID (default: 'trl-lab/sqale2_schemas'), a
-        local parquet/arrow file, or a directory of such files.
+        HuggingFace dataset repo ID (default:
+        'trl-lab/SQaLe-2-text-to-SQL-Schemas'), a local parquet/arrow file,
+        or a directory of such files.
     output_dir:
         Directory where the .db files will be written (created if missing).
         An existing ``<schema_id>.db`` there is replaced.
@@ -150,8 +153,9 @@ def load_questions(
     Parameters
     ----------
     file_path:
-        HuggingFace dataset repo ID (default: 'trl-lab/sqale2_queries'), a
-        local parquet/arrow file, or a directory of such files.
+        HuggingFace dataset repo ID (default:
+        'trl-lab/SQaLe-2-text-to-SQL-Queries'), a local parquet/arrow file,
+        or a directory of such files.
     limit:
         Maximum number of questions to return.  None means return all.
     split:
@@ -214,7 +218,7 @@ def load_questions(
 
 def build_database(schema: dict, path: Union[str, Path] = ":memory:") -> sqlite3.Connection:
     """
-    Create a SQLite database from one row of ``trl-lab/sqale2_schemas``.
+    Create a SQLite database from one row of ``trl-lab/SQaLe-2-text-to-SQL-Schemas``.
 
     Parameters
     ----------
@@ -437,9 +441,17 @@ def _count_rows(conn: sqlite3.Connection) -> dict[str, int]:
 # CLI entry-point
 # ---------------------------------------------------------------------------
 
+class _HelpFormatter(argparse.HelpFormatter):
+    """Wrap help text at spaces only, so repo IDs such as 'trl-lab/...' stay whole."""
+
+    def _split_lines(self, text: str, width: int) -> list[str]:
+        return textwrap.wrap(" ".join(text.split()), width, break_on_hyphens=False)
+
+
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Materialize the SQaLe databases as populated SQLite .db files."
+        description="Materialize the SQaLe databases as populated SQLite .db files.",
+        formatter_class=_HelpFormatter,
     )
     p.add_argument(
         "--input",

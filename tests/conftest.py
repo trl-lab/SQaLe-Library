@@ -72,7 +72,7 @@ def _write_splits(root: Path, splits: dict) -> Path:
 
 @pytest.fixture()
 def schemas_repo(tmp_path: Path) -> Path:
-    """A local copy of a trl-lab/sqale2_schemas-shaped repo with train and test splits."""
+    """A local copy of a trl-lab/SQaLe-2-text-to-SQL-Schemas-shaped repo with train and test splits."""
     train = [
         {
             "schema_id": "schema_001",
@@ -98,12 +98,12 @@ def schemas_repo(tmp_path: Path) -> Path:
             "number_of_tables": 1,
         },
     ]
-    return _write_splits(tmp_path / "sqale2_schemas", {"train": train, "test": test})
+    return _write_splits(tmp_path / "SQaLe-2-text-to-SQL-Schemas", {"train": train, "test": test})
 
 
 @pytest.fixture()
 def queries_repo(tmp_path: Path) -> Path:
-    """A local copy of a trl-lab/sqale2_queries-shaped repo with train and test splits."""
+    """A local copy of a trl-lab/SQaLe-2-text-to-SQL-Queries-shaped repo with train and test splits."""
     train = [
         {
             "question_id": "schema_001_s0_q1_aaaa",
@@ -148,7 +148,7 @@ def queries_repo(tmp_path: Path) -> Path:
             "execution_result": json.dumps([[1]]),
         },
     ]
-    return _write_splits(tmp_path / "sqale2_queries", {"train": train, "test": test})
+    return _write_splits(tmp_path / "SQaLe-2-text-to-SQL-Queries", {"train": train, "test": test})
 
 
 @pytest.fixture()

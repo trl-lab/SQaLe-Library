@@ -1,5 +1,29 @@
 # Release Notes
 
+## v0.2.1 — Renamed dataset repositories
+
+The two SQaLe datasets on Hugging Face have been renamed, and the old repo IDs no longer resolve:
+
+| Before | Now |
+|---|---|
+| `trl-lab/sqale2_queries` | [`trl-lab/SQaLe-2-text-to-SQL-Queries`](https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Queries) |
+| `trl-lab/sqale2_schemas` | [`trl-lab/SQaLe-2-text-to-SQL-Schemas`](https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Schemas) |
+
+With v0.2.0, the defaults of `load_questions()`, `deserialize_sqale()` and `sqale-extract` fail with a 404 error. Upgrade with `pip install -U SQaLe`.
+
+### What changed
+
+- `load_questions()` reads `trl-lab/SQaLe-2-text-to-SQL-Queries` and `deserialize_sqale()` and `sqale-extract --input` read `trl-lab/SQaLe-2-text-to-SQL-Schemas` by default. `sqale.QUERIES_REPO` and `sqale.SCHEMAS_REPO` hold the new IDs.
+- `sqale-extract --help` no longer splits the default repo ID across lines at a hyphen.
+- The README and the package's project links point to the new repositories.
+- The README's citation matches the one on the dataset cards.
+
+The datasets keep the columns, splits and row counts that v0.2.0 reads, so no other code changes are needed.
+
+### Upgrade notes
+
+- Code that passes one of the old IDs explicitly, such as `file_path="trl-lab/sqale2_queries"`, must switch to the new ID, or omit `file_path` to use the default.
+
 ## v0.2.0 — The two-dataset SQaLe release
 
 SQaLe is now published as two Hugging Face datasets that join on `schema_id`: [`trl-lab/sqale2_queries`](https://huggingface.co/datasets/trl-lab/sqale2_queries) (177,377 questions) and [`trl-lab/sqale2_schemas`](https://huggingface.co/datasets/trl-lab/sqale2_schemas) (9,259 databases), each with a schema-disjoint `train` / `test` split. This release reads that layout by default.

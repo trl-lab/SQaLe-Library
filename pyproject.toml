@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "SQaLe"
-version = "0.2.0"
+version = "0.2.1"
 description = "Load the SQaLe text-to-SQL dataset and materialize its databases as populated SQLite files."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -22,8 +22,8 @@ test = ["pytest", "pandas"]
 [project.urls]
 Homepage = "https://trl-lab.github.io/sqale"
 Repository = "https://github.com/trl-lab/SQaLe-Library"
-Questions = "https://huggingface.co/datasets/trl-lab/sqale2_queries"
-Databases = "https://huggingface.co/datasets/trl-lab/sqale2_schemas"
+Questions = "https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Queries"
+Databases = "https://huggingface.co/datasets/trl-lab/SQaLe-2-text-to-SQL-Schemas"
 
 [project.scripts]
 sqale-extract = "sqale.deserialize:main"
